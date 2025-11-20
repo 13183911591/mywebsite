@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>近五年优秀共产党员展示</title>
+    <style>
+      :root {
+        --primary-color: #d5b01a;
+        /* --secondary-color: #dc2626; */
+        --text-color: #fbfbfb;
+        /* --bg-color: #f8fafc; */
+        --card-bg: #A40000;
+        /* --border-color: #e5e7eb; */
+        --shadow-color: rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: var(--text-color);
+        background-color: transparent; /* 设为透明，适应嵌入环境 */
+      }
+
+      .data-container {
+        width: 500px; /* 设置固定宽度，适应右侧位置 */
+        position: fixed; /* 设置固定定位 */
+
+        right: 30px; /* 距离右侧20px */
+        top: 520px; /* 垂直方向居中 */
+        transform: translateY(-50%); /* 调整垂直居中位置 */
+        z-index: 1000; /* 确保在其他内容上方 */
+      }
+
+      .table-header {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 8px 12px;
+        box-shadow: 0 1px 4px var(--shadow-color);
+      }
+
+      .header-grid {
+        display: grid;
+        grid-template-columns: 50px 80px 50px 50px 70px 1fr;
+        gap: 4px;
+      }
+
+      .header-item {
+        text-align: center;
+        font-weight: bold;
+        font-size: 12px;
+      }
+
+      .scroll-container {
+        height: 200px; /* 减小高度，适应有限空间 */
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        position: relative;
+        box-shadow: 0 2px 10px var(--shadow-color);
+      }
+
+      .scroll-content {
+        transition: transform 0s linear;
+      }
+
+      .member-row {
+        padding: 8px 12px; /* 减小内边距 */
+        border-bottom: 1px solid var(--border-color);
+        display: grid;
+        grid-template-columns: 50px 80px 50px 50px 70px 1fr; /* 优化列宽分布 */
+        gap: 4px;
+        align-items: center;
+        background-color: var(--card-bg);
+        height: 40px; /* 固定行高 */
+      }
+
+      .member-row:hover {
+        background-color: rgba(236, 253, 245, 0.5);
+      }
+
+      .member-row:last-child {
+        border-bottom: none;
+      }
+
+      .member-item {
+        text-align: center;
+        font-size: 11px; /* 减小字体大小 */
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .id-number {
+        font-weight: bold;
+        color: var(--primary-color);
+        font-size: 12px;
+      }
+
+      .gender-tag {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 999px;
+        font-size: 10px;
+      }
+
+      .male {
+        background-color: rgba(59, 130, 246, 0.2);
+        color: #efd90f;
+      }
+
+      .female {
+        background-color: rgba(236, 72, 153, 0.2);
+        color: #efd90f;
+      }
+
+      .education-tag {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 999px;
+        background-color: rgba(16, 185, 129, 0.2);
+        color: #efd90f;
+        font-size: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 数据展示区 -->
+    <div class="data-container">
+      <!-- 表头 -->
+      <div class="table-header">
+        <div class="header-grid">
+          <div class="header-item">序号</div>
+          <div class="header-item">姓名</div>
+          <div class="header-item">性别</div>
+          <div class="header-item">年龄</div>
+          <div class="header-item">学历</div>
+          <div class="header-item">工作单位</div>
+        </div>
+      </div>
+      
+      <!-- 数据展示 -->
+      <div class="scroll-container" id="scroll-container">
+        <div class="scroll-content" id="scroll-content"></div>
+      </div>
+    </div>
+
+    <script>
+      // 定义优秀共产党员数据类型
+      class PartyMember {
+        constructor(id, name, gender, age, education, workplace) {
+          this.id = id;
+          this.name = name;
+          this.gender = gender;
+          this.age = age;
+          this.education = education;
+          this.workplace = workplace;
+        }
+      }
+
+      // 随机生成优秀共产党员数据
+      function generateMembers(count) {
+        const firstNames = ['张', '王', '李', '赵', '陈', '杨', '黄', '周', '吴', '徐'];
+        const maleNames = ['伟', '强', '军', '勇', '杰', '涛', '磊', '超', '明', '刚'];
+        const femaleNames = ['娜', '芳', '艳', '敏', '静', '玲', '秀', '丽', '燕', '娟'];
+        const educations = ['专科', '本科', '硕士', '博士'];
+        const workplaces = [
+          '中共中央办公厅', '国务院办公厅', '外交部', '国家发展和改革委员会', '教育部',
+          '科学技术部', '工业和信息化部', '国家民族事务委员会', '公安部', '民政部',
+          '司法部', '财政部', '人力资源和社会保障部', '自然资源部', '生态环境部',
+          '住房和城乡建设部', '交通运输部', '水利部', '农业农村部', '商务部'
+        ];
+
+        const members = [];
+        for (let i = 0; i < count; i++) {
+          const gender = Math.random() > 0.5 ? '男' : '女';
+          const lastName = firstNames[Math.floor(Math.random() * firstNames.length)];
+          const firstName = gender === '男' 
+            ? maleNames[Math.floor(Math.random() * maleNames.length)] 
+            : femaleNames[Math.floor(Math.random() * femaleNames.length)];
+          
+          members.push(new PartyMember(
+            i + 1,
+            lastName + firstName,
+            gender,
+            Math.floor(Math.random() * 30) + 25, // 25-55岁
+            educations[Math.floor(Math.random() * educations.length)],
+            workplaces[Math.floor(Math.random() * workplaces.length)]
+          ));
+        }
+        return members;
+      }
+
+      // 渲染党员数据
+      function renderMembers(members) {
+        const container = document.getElementById('scroll-content');
+        container.innerHTML = '';
+        
+        // 复制数据以实现无缝循环
+        const displayMembers = [...members, ...members];
+        
+        displayMembers.forEach((member, index) => {
+          const isCloned = index >= members.length;
+          const row = document.createElement('div');
+          row.className = 'member-row';
+          row.setAttribute('data-id', `${member.id}-${isCloned ? 'cloned' : 'original'}`);
+          
+          row.innerHTML = `
+            <div class="member-item id-number">${member.id}</div>
+            <div class="member-item">${member.name}</div>
+            <div class="member-item">
+              <span class="gender-tag ${member.gender === '男' ? 'male' : 'female'}">${member.gender}</span>
+            </div>
+            <div class="member-item">${member.age}</div>
+            <div class="member-item">
+              <span class="education-tag">${member.education}</span>
+            </div>
+            <div class="member-item">${member.workplace}</div>
+          `;
+          
+          container.appendChild(row);
+        });
+      }
+
+      // 实现自动滚动效果
+      function startScrollAnimation(members) {
+        const container = document.getElementById('scroll-container');
+        const content = document.getElementById('scroll-content');
+        
+        const scrollHeight = 40; // 每行的高度（包括padding和border）
+        const duration = 20000; // 总滚动时间（毫秒）
+        
+        let startTime;
+        let scrollPosition = 0;
+        
+        // 滚动动画函数
+        function scrollAnimation(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          
+          // 计算当前滚动位置
+          scrollPosition = (elapsed / duration) * (scrollHeight * members.length);
+          
+          // 当滚动到复制的数据部分时，重置位置实现无缝循环
+          if (scrollPosition >= scrollHeight * members.length) {
+            startTime = timestamp;
+            scrollPosition = 0;
+          }
+          
+          // 应用滚动位置
+          content.style.transform = `translateY(-${scrollPosition}px)`;
+          
+          // 继续动画
+          requestAnimationFrame(scrollAnimation);
+        }
+        
+        // 开始动画
+        requestAnimationFrame(scrollAnimation);
+      }
+
+      // 主函数
+      let members = [];
+      
+      function init() {
+        // 生成数据
+        members = generateMembers(20);
+        
+        // 渲染数据
+        renderMembers(members);
+        
+        // 开始滚动动画
+        startScrollAnimation(members);
+      }
+
+      // 页面加载完成后初始化
+      document.addEventListener('DOMContentLoaded', init);
+    </script>
+  </body>
+</html>

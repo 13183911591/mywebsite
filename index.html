@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+
+<body>
+  <header>
+    <h1>智慧党建可视化大屏</h1>
+    <div class="showTime"></div>
+    <script>
+      var t = null;
+      t = setTimeout(time, 1000);//開始运行
+      function time() {
+        clearTimeout(t);//清除定时器
+        dt = new Date();
+        var y = dt.getFullYear();
+        var mt = dt.getMonth() + 1;
+        var day = dt.getDate();
+        var h = dt.getHours();//获取时
+        var m = dt.getMinutes();//获取分
+        var s = dt.getSeconds();//获取秒
+        document.querySelector(".showTime").innerHTML = '当前时间：' + y + "年" + mt + "月" + day + "-" + h + "时" + m + "分" + s + "秒";
+        t = setTimeout(time, 1000); //设定定时器，循环运行     
+      }
+    </script>
+  </header>
+  <!-- direction="" 有哪些值-->
+   
+  <marquee behavior="" direction="" class="mar_text">欢迎访问智慧党建可视化大屏</marquee>
+
+  
+  <!-- 页面主体 -->
+  <section class="mainbox">
+    <div class="column">
+      <div class="panel bar">
+        <h2>党员总数变化情况</h2>
+        <div class="chart"></div>
+        <div class="panel-footer"></div>
+      </div>
+      <div class="panel line">
+        <h2>党员行业分布图</h2>
+        <div class="chart"></div>
+        <div class="panel-footer"></div>
+      </div>
+      <div class="panel pie">
+        <h2>发展党员职业分布</h2>
+        <div class="chart"></div>
+        <div class="panel-footer"></div>
+      </div>
+    </div>
+    <!-- 中间盒子 -->
+    <div class="column">
+      <!-- no模块制作 -->
+      <div class="no">
+        <div class="no-hd">
+          <ul>
+            <!-- 数据统计截至2024年12月31日 -->
+            <li>10027.1万名</li>
+            <li>525.0万个</li>
+          </ul>
+        </div>
+        <div class="no-bd">
+          <ul>
+            <li>中国共产党党员总数</li>
+            <li>中国共产党现有基层组织</li>
+          </ul>
+        </div>
+      </div>
+      <!-- 地图模块 -->
+      <div class="map">
+        <div class="map1"></div>
+        <div class="map2"></div>
+        <div class="map3"></div>
+        <div class="chart"></div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="panel bar1">
+        <h2>党建综合力评估</h2>
+        <div class="chart"></div>
+        <div class="panel-footer"></div>
+      </div>
+      <div class="panel line1">
+        <h2>全国优秀共产党员</h2>
+        <div class="chart"></div>
+        <div class="panel-footer"></div>
+      </div>
+      <div class="panel pie1">
+        <h2>党员年龄结构占比</h2>
+        <div class="chart"></div>
+        <div class="panel-footer"></div>
+      </div>
+    </div>
+  </section>
+  
+  <script src="js/flexible.js"></script>
+  <script src="js/echarts.min.js"></script>
+  <script src="js/echarts-wordcloud.js"></script>
+  <script src="js/jquery.js"></script>
+  <script src="js/tu/1.js"></script>
+  <script src="js/tu/2.js"></script>
+  <script src="js/tu/3.js"></script>
+ 
+
+  <!-- 在您的JS文件之前引入 -->
+<script src="https://cdn.bootcdn.net/ajax/libs/crypto-js/4.0.0/crypto-js.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+
+  <script src="js/agent.js"></script>
+  <script src="js/tu/leida.js"></script>
+ 
+  <!-- <script src="js/tu/table.js"></script> -->
+  
+  <!-- <script src="js/tu/5.js"></script> -->
+  <script src="js/tu/loudoutu.js"></script>
+  <script src="js/tu/6.js"></script>
+  <script src="js/china.js"></script>
+  <script src="js/tu/map1.js"></script>
+  <!-- 将agent引入到index.html页面中 -->
+  <!-- <iframe src="./agent.html" frameborder="0" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;"></iframe> -->
+  <!-- 去掉多余的table.html iframe -->
+  <!-- <iframe src="./table.html" frameborder="0" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"></iframe> -->
+</body>
+
+</html>
